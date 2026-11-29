@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עלויות טוקנים חודשיות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool in Hebrew, right to left, in Ben-Gurion University's house style
+   IDEA a BGU tariff sheet: one price list, two plans metered against it, in the university's desert orange
+   PICTURE each plan's live result drawn large, with spend bars on one shared dollar scale
+   COLOUR white ground, 80% black ink, BGU orange #f7941e title field and selected controls, BGU greys for structure; providers in orange, dark grey, light grey
+   TYPE Open Sans, BGU's Hebrew alternative to Eleganti: 800 titles, 400 text
+   LAYOUT laptop: orange strip, Regular | Pro side by side, the model mix full width beneath in three columns, price list band; a slim totals bar follows once the plans scroll away; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c1d1f);--card:light-dark(#ffffff,#242527);--ink:light-dark(#333333,#eceff0);--mut:light-dark(#58595b,#a9abae);--line:light-dark(#cfd6da,#3a3c3f);--zone:light-dark(#eceff0,#161719);--track:light-dark(#e6e9eb,#35373a);--org:#f7941e;--on-org:#2b2b2b;--focus:light-dark(#333333,#f7941e);--pa:#f7941e;--pa-t:#2b2b2b;--pz:light-dark(#58595b,#cfd6da);--pz-t:light-dark(#ffffff,#1c1d1f);--pg:light-dark(#9b9da0,#828487);--pg-t:#1c1d1f;--f:'Open Sans','Open Sans Hebrew',Arial,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:var(--f);font-weight:800;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,4.4vw,46px);line-height:1.1;text-wrap:balance;margin-bottom:8px}
+h2{font-size:24px;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+button{font:600 15px var(--f);color:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.35}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.strip{background:var(--org);color:var(--on-org);padding-block:26px}
+.head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.head p{max-width:68ch}
+.acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.acts span{font-size:14px;font-weight:600}
+.ghost{min-height:44px;padding:0 16px;border:1.5px solid var(--on-org);border-radius:8px;background:transparent;color:var(--on-org)}
+.ghost:hover{background:rgba(0,0,0,.08)}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.panel{border:1px solid var(--line);border-radius:10px;padding:20px;background:var(--card)}
+.mix{display:grid;gap:18px 36px;align-content:start;grid-template-areas:"h" "s" "b" "c"}
+.mix .mh{grid-area:h}
+.mix .ms{grid-area:s}
+.mix .mb{grid-area:b}
+.mix .mc{grid-area:c}
+.mix .mh p{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:transparent}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--org);color:var(--on-org);border-color:var(--org)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:6px;padding-top:8px}
+.srow label{font-weight:600;line-height:1.3}
+.srow input[type=range]{grid-column:1/-1}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:8px;background:var(--c);flex:none}
+.pct{display:inline-flex;align-items:center;gap:4px;color:var(--mut);direction:ltr}
+.pct input{width:4.4em;height:40px;padding:0 8px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink);font:600 16px var(--f);text-align:right}
+.rm{width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:var(--mut);font-size:22px;line-height:1}
+.rm:hover:not(:disabled){background:var(--zone);color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:linear-gradient(to left,var(--c) var(--v,50%),var(--track) var(--v,50%)) center/100% 6px no-repeat;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--card);border:4px solid var(--c)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--c)}
+input[type=range]::-moz-range-track{background:transparent}
+.add{margin-top:12px}
+.add select{width:100%;height:44px;padding:0 12px;border:1px dashed var(--mut);border-radius:8px;background:var(--bg);color:var(--ink);font:600 15px var(--f);cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mbars{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:4.4em minmax(0,1fr);align-items:center;font-size:14px;color:var(--mut)}
+.stack{display:flex;gap:2px;height:30px}
+.stack span,.pfill span{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;color:var(--t);font:700 13px var(--f);border-radius:3px;transition:flex-grow .25s ease}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin-top:8px;padding-inline-start:4.4em}
+.legend span{white-space:nowrap}
+.legend .dot{margin-inline-end:6px;vertical-align:-1px}
+.finding{font:700 19px/1.4 var(--f);margin-top:14px}
+.lrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.lrow output{color:var(--mut);font-weight:400}
+.blend{padding:12px 14px;background:var(--zone);border-radius:8px;font-size:15px}
+.blend b{white-space:nowrap}
+.fx{display:block;text-align:right;margin-top:4px}
+.plan{container-type:inline-size}
+@container (min-width:480px){.ptop{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:28px;align-items:end}.ptop .out{margin-top:0;align-items:flex-end}.ptop .delta{text-align:end;margin-bottom:12px}}
+.plan{display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:8px;overflow:hidden;align-self:flex-start;max-width:100%}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;line-height:1.2}
+.seg button+button{border-inline-start:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--org);color:var(--on-org)}
+.plan .seg{margin:14px 0 12px}
+.field label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.inrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.inp{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 10px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);direction:ltr}
+.inp:focus-within{outline:2px solid var(--focus);outline-offset:1px}
+.inp span{color:var(--mut)}
+.inp input{width:6.5em;border:0;background:transparent;color:var(--ink);font:600 17px var(--f);outline:0}
+.inp select{border:0;border-left:1px solid var(--line);padding-left:8px;height:30px;background:transparent;color:var(--ink);font:16px var(--f);direction:rtl}
+.inp.sm{height:40px}
+.inp.sm input{width:4.6em;font-size:16px;text-align:right}
+.plan[data-mode=budget] [data-show=tokens],.plan[data-mode=tokens] [data-show=budget]{display:none}
+.link{border:0;background:none;padding:10px 2px;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--mut)}
+.out{margin-top:16px;display:flex;flex-direction:column}
+.hero{font:800 clamp(46px,6vw,72px)/1 var(--f);letter-spacing:-.02em;white-space:nowrap}
+.hero .u{font-size:.42em;font-weight:700;margin-inline-start:.3em;letter-spacing:0}
+.out>span{color:var(--mut);margin-top:8px}
+.delta{font-weight:600;margin-top:8px;min-height:1.6em}
+.delta[data-over=true]::before{content:"";display:inline-block;width:0;height:0;border:6px solid transparent;border-bottom:9px solid currentColor;border-top:0;margin-inline-end:7px;vertical-align:1px}
+.pbar{height:14px;margin:14px 0 4px;background:var(--track);border-radius:4px;overflow:hidden}
+.pfill{display:flex;gap:2px;height:100%;transition:width .25s ease}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+.plan table{margin-top:10px}
+th{font:600 13px var(--f);color:var(--mut);text-align:start;padding:6px;border-bottom:1px solid var(--ink)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th.n,.n{text-align:end}
+td.n{white-space:nowrap}
+td small{display:block;font-size:13px;line-height:1.4;color:var(--mut)}
+td .dot{vertical-align:-1px}
+tr.tot td{font-weight:700;border-bottom:0;border-top:1px solid var(--ink)}
+.sum{margin-top:auto;padding-top:12px;font-size:14px;color:var(--mut)}
+.zone{background:var(--zone)}
+.rgrid{display:grid;gap:24px 48px;grid-template-columns:minmax(0,1fr)}
+.rgrid p{margin-top:8px;max-width:60ch}
+.rgrid .seg button{background:var(--bg)}
+.rgrid .seg button[aria-pressed=true]{background:var(--org)}
+.flab{display:block;font-size:14px;color:var(--mut);margin-top:16px}
+.flab+.seg{margin-top:4px}
+.notes{margin:16px 0 0;padding-inline-start:18px;font-size:14px;max-width:60ch}
+.notes li+li{margin-top:6px}
+.rt td{vertical-align:middle;background:var(--card);padding-block:5px}
+.rt tr.grp th{background:var(--zone);color:var(--ink);font:700 15px var(--f);padding:16px 6px 6px;border-bottom:1px solid var(--ink)}
+.rt tr.grp:first-child th{padding-top:6px}
+.rt tr.grp .dot{vertical-align:-1px}
+.rfoot{display:flex;justify-content:flex-end}
+.src{margin-top:4px}
+.dock{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#2b2b2b;color:#fff;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom,0px));font-size:13px}
+.dock[hidden]{display:none}
+.dock b{display:block;font:800 18px/1.25 var(--f)}
+.dock em{font-style:normal;color:var(--org);font-weight:700}
+.tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;max-width:240px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mix{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"h h" "s b" "s c"}}
+@media(min-width:900px){.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.rgrid>div:first-child{position:sticky;top:16px;align-self:start}}
+@media(min-width:1040px){.mix{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"h h h" "s b c"}}
+@media(max-width:639px){.panel{padding:16px}table{font-size:14px}th,td{padding:7px 4px}.legend{padding-inline-start:0}}
+@media(prefers-reduced-motion:reduce){.stack span,.pfill span,.pfill{transition:none}}
+</style>
+</head>
+<body>
+<header class="strip band">
+  <div class="wrap head">
+    <div>
+      <h1>עלויות טוקנים חודשיות</h1>
+      <p>כמה טוקנים מקבלות התוכניות "רגיל" ($10) ו-Pro ‏($25) על פני 17 מודלים ב-Anthropic (Bedrock), ‏Azure OpenAI ו-Google AI. בחרו את המודלים שבשימוש ואת החלק של כל אחד, קבעו תקציב או מספר טוקנים, וכל הנתונים מתעדכנים.</p>
+    </div>
+    <div class="acts"><span id="copyState" aria-live="polite"></span><button type="button" class="ghost" id="copy">העתקת סיכום</button><button type="button" class="ghost" id="resetAll">איפוס הכול</button></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap grid" id="plans">
+    <section class="panel plan" id="plan-def" data-id="def" aria-label="תוכנית רגיל"></section>
+    <section class="panel plan" id="plan-pro" data-id="pro" aria-label="תוכנית Pro"></section>
+    <section class="panel mix" id="mix" aria-labelledby="mixTitle">
+      <div class="mh">
+        <h2 id="mixTitle">תמהיל מודלים</h2>
+        <p class="mut">המודלים שבשימוש והחלק של כל אחד מהטוקנים החודשיים. שתי התוכניות משתמשות בתמהיל הזה.</p>
+      </div>
+      <div class="ms">
+        <div class="chips" id="presets" role="group" aria-label="תמהילים מוכנים"></div>
+        <div id="sliders"></div>
+        <div class="add"><label for="addSel" class="sr">הוספת מודל לתמהיל</label><select id="addSel"></select></div>
+      </div>
+      <div class="mb">
+        <div class="mbars">
+          <div class="mrow"><span>טוקנים</span><div class="stack" id="barTok"></div></div>
+          <div class="mrow"><span>הוצאה</span><div class="stack" id="barSpend"></div></div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <p class="finding" id="finding"></p>
+      </div>
+      <div class="mc">
+        <div class="lrow"><label for="io">חלק הקלט מהטוקנים</label><output id="ioOut" for="io"></output></div>
+        <input type="range" id="io" min="5" max="95" step="5" style="--c:var(--ink)">
+        <p class="mut small">תשובות וטוקני חשיבה מחויבים לפי מחיר הפלט.</p>
+        <p class="blend" id="blend" style="margin-top:14px"></p>
+        <p class="mut small" style="margin-top:10px">תוכנית שנקבעה לפי תקציב שומרת על הסכום, ומספר הטוקנים שלה עולה או יורד כשהתמהיל משתנה. תוכנית שנקבעה לפי טוקנים שומרת על מספר הטוקנים, והעלות שלה משתנה.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="band zone" aria-labelledby="priceTitle">
+  <div class="wrap rgrid">
+    <div>
+      <h2 id="priceTitle">מחירון</h2>
+      <p>מחירי תשלום לפי שימוש, בדולרים למיליון טוקנים, נכון ל-29 בנובמבר 2026. אפשר לערוך כל מחיר כדי לבדוק הנחה או שינוי מחיר.</p>
+      <span class="flab" id="epLab">נקודות קצה ב-Bedrock וב-Azure</span>
+      <div class="seg" role="group" aria-labelledby="epLab"><button type="button" id="ep-global">גלובלי</button><button type="button" id="ep-regional">אזורי או Data Zone, ‏‎+10%</button></div>
+      <span class="flab" id="azLab">GPT 5.6 Luna ו-Terra ב-Azure</span>
+      <div class="seg" role="group" aria-labelledby="azLab"><button type="button" id="az-cut">אחרי ההוזלה ב-30 ביולי</button><button type="button" id="az-old">לפני ההוזלה</button></div>
+      <ul class="notes mut">
+        <li>המחירים הם לנקודות קצה גלובליות ב-Bedrock ולפריסות Global Standard ב-Azure. נקודות קצה אזוריות ב-Bedrock ופריסות Data Zone או אזוריות ב-Azure יקרות ב-10%; המתג שלמעלה מוסיף את זה לכל מודלי Anthropic ו-Azure.</li>
+        <li>OpenAI הוזילה את GPT 5.6 Luna ל-$0.20 / $1.20 ואת Terra ל-$2 / $12 ב-30 ביולי 2026. מיקרוסופט מסרה ש-Azure השוותה את המחירים מ-1 באוגוסט, אבל יש משתמשים שמדווחים שהחיוב ב-Azure עדיין לפי $1 / $6 ו-$2.50 / $15. כדאי לבדוק בחשבונית של Azure ולבחור את האפשרות המתאימה.</li>
+        <li>בחלק מהמודלים פרומפט ארוך מחויב ביותר: Claude Haiku 5.5 מעל 100 אלף טוקנים ($0.50 / $2.50), ‏Gemini 2.5 Pro מעל 200 אלף ($2.50 / $15) ו-GPT 5.4 מעל 272 אלף ($5 / $22.50). החישוב מניח פרומפטים קצרים יותר.</li>
+        <li>הנחות על מטמון (caching) ועל עיבוד באצווה (batch) אינן כלולות.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="scroll"><table class="rt"><thead><tr><th>מודל</th><th class="n">קלט למיליון</th><th class="n">פלט למיליון</th></tr></thead><tbody id="rates"></tbody></table></div>
+      <div class="rfoot"><button type="button" class="link" id="resetRates">איפוס מחירים</button></div>
+      <p class="src mut small">מקורות: <a href="https://platform.claude.com/docs/en/about-claude/pricing">תמחור Claude API</a>, <a href="https://platform.claude.com/docs/en/api/claude-on-amazon-bedrock">Claude ב-Amazon Bedrock</a>, <a href="https://developers.openai.com/api/docs/models/gpt-5.6-luna">תמחור GPT 5.6 של OpenAI</a>, <a href="https://developers.openai.com/api/docs/models/gpt-5.4">תמחור GPT 5.4 של OpenAI</a>, <a href="https://azure.microsoft.com/pricing/details/azure-openai/">תמחור Azure OpenAI</a>, <a href="https://ai.google.dev/pricing">תמחור Gemini API</a>, <a href="https://simonwillison.net/2026/May/19/gemini-35-flash/">מחירי ההשקה של Gemini 3.5 Flash</a>.</p>
+    </div>
+  </div>
+</section>
+
+<div class="dock" id="dock" aria-hidden="true" hidden></div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+{
+const PROV={a:{n:'Anthropic (Bedrock)',c:'var(--pa)',t:'var(--pa-t)'},z:{n:'Azure OpenAI',c:'var(--pz)',t:'var(--pz-t)'},g:{n:'Google AI',c:'var(--pg)',t:'var(--pg-t)'}};
+const MODELS=[
+  ['opus55','Claude Opus 5.5','a',4,20],['opus45','Claude Opus 4.5','a',5,25],['opus46','Claude Opus 4.6','a',5,25],
+  ['sonnet55','Claude Sonnet 5.5','a',2,10],['sonnet46','Claude 4.6 Sonnet','a',3,15],['sonnet45','Claude 4.5 Sonnet','a',3,15],
+  ['haiku55','Claude Haiku 5.5','a',.1,.5],['haiku45','Claude 4.5 Haiku','a',1,5],
+  ['luna56','GPT 5.6 Luna','z',.2,1.2],['terra56','GPT 5.6 Terra','z',2,12],['gpt54','GPT 5.4','z',2.5,15],['gpt4o','GPT 4o','z',2.5,10],
+  ['g35flash','Gemini 3.5 Flash','g',1.5,9],['g31lite','Gemini 3.1 Flash Lite','g',.25,1.5],['g30flash','Gemini 3.0 Flash Preview','g',.5,3],
+  ['g25pro','Gemini 2.5 Pro','g',1.25,10],['g25flash','Gemini 2.5 Flash','g',.3,2.5]
+].map(([id,name,p,i,o])=>({id,name,p,c:PROV[p].c,t:PROV[p].t,base:{in:i,out:o}}));
+const BY=Object.fromEntries(MODELS.map(m=>[m.id,m]));
+const RATES=()=>Object.fromEntries(MODELS.map(m=>[m.id,{...m.base}]));
+const AZ={cut:{luna56:{in:.2,out:1.2},terra56:{in:2,out:12}},old:{luna56:{in:1,out:6},terra56:{in:2.5,out:15}}};
+const PLANS=[{id:'def',name:'רגיל',budget:10},{id:'pro',name:'Pro',budget:25}];
+const PRESETS=[{n:'מבוסס Sonnet',m:{sonnet45:50,luna56:25,g35flash:25}},{n:'העלות הנמוכה ביותר',m:{haiku55:40,luna56:30,g31lite:30}},{n:'המודלים החדשים',m:{sonnet55:40,terra56:30,g35flash:30}},{n:'פרימיום',m:{opus55:50,gpt54:25,g25pro:25}}];
+const KEY='token-cost-calc-v2';
+const fresh=()=>({mix:{...PRESETS[0].m},inPct:75,regional:false,rates:RATES(),plans:{def:{mode:'budget',budget:10,tok:2,unit:1e6},pro:{mode:'budget',budget:25,tok:6,unit:1e6}}});
+let S=fresh();
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');
+  const keys=s&&s.mix?Object.keys(s.mix):[];
+  if(s&&keys.length&&keys.every(k=>BY[k])&&keys.reduce((a,k)=>a+s.mix[k],0)===100&&s.rates&&s.plans&&s.plans.def&&s.plans.pro&&s.inPct>0){s.rates=Object.assign(RATES(),s.rates);S=s}
+}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+/* numbers: "2.53 מיליון", "632 אלף" */
+const tokParts=n=>{if(!(n>0))return ['0',''];const [d,u]=n>=1e9?[1e9,'מיליארד']:n>=1e6?[1e6,'מיליון']:n>=1e3?[1e3,'אלף']:[1,''];const v=n/d;return [String(+v.toFixed(v>=100?0:v>=10?1:2)),u]};
+const fTok=n=>tokParts(n).join(' ').trim();
+const fUsd=n=>!(n>0)?'$0.00':n<.01?'<$0.01':'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fRate=n=>'$'+n.toFixed(2);
+const nm=m=>`<bdi>${m.name}</bdi>`;
+const active=()=>MODELS.filter(m=>S.mix[m.id]!=null);
+const price=(m,k)=>(+S.rates[m.id][k]||0)*(S.regional&&m.p!=='g'?1.1:1);
+const blend=m=>{const r=S.inPct/100;return r*price(m,'in')+(1-r)*price(m,'out')};
+const mixRate=()=>active().reduce((a,m)=>a+S.mix[m.id]/100*blend(m),0);
+const calc=id=>{
+  const P=mixRate(),pl=S.plans[id],r=S.inPct/100;let T,C;
+  if(pl.mode==='budget'){C=Math.max(0,+pl.budget||0);T=P>0?C/P*1e6:0}
+  else{T=Math.max(0,(+pl.tok||0)*pl.unit);C=T*P/1e6}
+  const rows=active().map(m=>{const t=T*S.mix[m.id]/100;return{m,t,tin:t*r,tout:t*(1-r),c:t*blend(m)/1e6}});
+  return{P,T,C,rows};
+};
+/* split `total` across ids in proportion to their current shares, whole numbers that add up exactly */
+const distribute=(ids,total)=>{
+  if(!ids.length)return;
+  const base=ids.reduce((a,x)=>a+S.mix[x],0);
+  const raw=ids.map(x=>base>0?total*S.mix[x]/base:total/ids.length);
+  const fl=raw.map(Math.floor);let left=total-fl.reduce((a,b)=>a+b,0);
+  const order=raw.map((r,i)=>[r-fl[i],i]).sort((a,b)=>b[0]-a[0]);
+  for(let k=0;k<left;k++)fl[order[k%order.length][1]]++;
+  ids.forEach((x,i)=>{S.mix[x]=fl[i]});
+};
+const setShare=(id,v)=>{
+  const others=active().map(m=>m.id).filter(x=>x!==id);
+  if(!others.length){S.mix[id]=100;return}
+  v=Math.round(Math.min(100,Math.max(0,+v||0)));
+  S.mix[id]=v;distribute(others,100-v);
+};
+const addModel=id=>{
+  if(!BY[id]||S.mix[id]!=null)return;
+  const ids=active().map(m=>m.id),share=Math.round(100/(ids.length+1));
+  distribute(ids,100-share);S.mix[id]=share;
+};
+const removeModel=id=>{
+  const ids=active().map(m=>m.id).filter(x=>x!==id);
+  if(!ids.length)return;
+  delete S.mix[id];distribute(ids,100);
+};
+const seg=(items,lab)=>items.filter(x=>x.v>0).map(x=>`<span style="flex:${x.v} 1 0;background:${x.m.c};--t:${x.m.t}" data-tip="${x.tip}">${lab&&x.v>=.12?Math.round(x.v*100)+'%':''}</span>`).join('');
+
+/* build fixed controls once */
+$('presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" data-p="${i}">${p.n}</button>`).join('');
+$('legend').innerHTML=Object.values(PROV).map(p=>`<span style="--c:${p.c}"><span class="dot"></span><bdi>${p.n}</bdi></span>`).join('');
+for(const p of PLANS)$('plan-'+p.id).innerHTML=`<div class="ph"><h2>${p.name}</h2><span class="mut">תקציב התוכנית $${p.budget} לחודש</span></div>
+<div class="ptop"><div class="pc"><div class="seg" role="group" aria-label="קביעת תוכנית ${p.name} לפי"><button type="button" data-mode="budget" id="${p.id}-mb">לפי תקציב</button><button type="button" data-mode="tokens" id="${p.id}-mt">לפי טוקנים</button></div>
+<div class="field"><label for="${p.id}-budget" data-show="budget">תקציב חודשי</label><label for="${p.id}-tok" data-show="tokens">טוקנים בחודש</label>
+<div class="inrow"><span class="inp" data-show="budget"><span>$</span><input id="${p.id}-budget" type="number" min="0" step="1" inputmode="decimal"></span><span class="inp" data-show="tokens"><input id="${p.id}-tok" type="number" min="0" step="0.1" inputmode="decimal"><select id="${p.id}-unit" aria-label="יחידת טוקנים"><option value="1000">אלף</option><option value="1000000">מיליון</option><option value="1000000000">מיליארד</option></select></span><button type="button" class="link" id="${p.id}-reset">איפוס ל-$${p.budget}</button></div></div></div>
+<div class="po"><div class="out"><b class="hero" id="${p.id}-hero"></b><span id="${p.id}-sub"></span></div>
+<p class="delta" id="${p.id}-delta"></p></div></div>
+<div class="pbar" title="הוצאה לפי מודל, באותו סולם דולרי לשתי התוכניות"><div class="pfill" id="${p.id}-bar"></div></div>
+<div class="scroll"><table><thead><tr><th>מודל</th><th class="n">טוקנים</th><th class="n">עלות</th></tr></thead><tbody id="${p.id}-rows"></tbody></table></div>
+<p class="sum" id="${p.id}-sum"></p>`;
+$('rates').innerHTML=Object.entries(PROV).map(([k,p])=>`<tr class="grp"><th colspan="3" scope="colgroup" style="--c:${p.c}"><span class="dot"></span><bdi>${p.n}</bdi></th></tr>`+MODELS.filter(m=>m.p===k).map(m=>`<tr><td>${nm(m)}</td>${['in','out'].map(q=>`<td class="n"><span class="inp sm"><span>$</span><input type="number" id="rt-${m.id}-${q}" min="0" step="0.05" inputmode="decimal" aria-label="מחיר ${q==='in'?'קלט':'פלט'} למיליון טוקנים, ${m.name}"></span></td>`).join('')}</tr>`).join('')).join('');
+
+/* rows that change with the set of models in use */
+const buildRows=()=>{
+  const act=active(),one=act.length===1;
+  $('sliders').innerHTML=act.map(m=>`<div class="srow" style="--c:${m.c}"><label for="sl-${m.id}"><span class="dot"></span>${nm(m)}</label><span class="pct"><input type="number" id="nm-${m.id}" min="0" max="100" step="1" inputmode="numeric" aria-label="החלק של ${m.name} מהטוקנים, באחוזים">%</span><button type="button" class="rm" data-rm="${m.id}" aria-label="הסרת ${m.name}"${one?' disabled':''}>×</button><input type="range" id="sl-${m.id}" min="0" max="100" step="1"></div>`).join('');
+  $('addSel').innerHTML='<option value="">+ הוספת מודל</option>'+Object.entries(PROV).map(([k,p])=>`<optgroup label="${p.n}">${MODELS.filter(m=>m.p===k).map(m=>{const on=S.mix[m.id]!=null;return `<option value="${m.id}"${on?' disabled':''}>${m.name}${on?' (בשימוש)':''}</option>`}).join('')}</optgroup>`).join('');
+};
+const fills=()=>document.querySelectorAll('input[type=range]').forEach(r=>r.style.setProperty('--v',((r.value-r.min)/(r.max-r.min)*100)+'%'));
+const syncInputs=ex=>{
+  for(const m of active()){const sl=$('sl-'+m.id),n=$('nm-'+m.id);if(sl!==ex)sl.value=S.mix[m.id];if(n!==ex)n.value=S.mix[m.id]}
+  if($('io')!==ex)$('io').value=S.inPct;
+  for(const p of PLANS){const pl=S.plans[p.id];for(const k of ['budget','tok']){const el=$(p.id+'-'+k);if(el!==ex)el.value=pl[k]}$(p.id+'-unit').value=String(pl.unit)}
+  for(const m of MODELS)for(const k of ['in','out']){const el=$(`rt-${m.id}-${k}`);if(el!==ex)el.value=S.rates[m.id][k]}
+};
+
+const render=()=>{
+  const act=active(),P=mixRate();
+  const sp=act.map(m=>P>0?S.mix[m.id]/100*blend(m)/P:0);
+  $('barTok').innerHTML=seg(act.map(m=>({m,v:S.mix[m.id]/100,tip:`${m.name}: ${S.mix[m.id]}% מהטוקנים`})),true);
+  $('barSpend').innerHTML=seg(act.map((m,i)=>({m,v:sp[i],tip:`${m.name}: ${Math.round(sp[i]*100)}% מההוצאה`})),true);
+  let best=null;act.forEach((m,i)=>{const g=sp[i]-S.mix[m.id]/100;if(S.mix[m.id]>0&&(!best||g>best.g))best={m,i,g}});
+  $('finding').innerHTML=act.length===1?`כל הטוקנים וכל ההוצאה הולכים ל-${nm(act[0])}.`:best&&best.g>=.05?`${nm(best.m)} מקבל ${S.mix[best.m.id]}% מהטוקנים, אבל ${Math.round(sp[best.i]*100)}% מההוצאה.`:'ההוצאה מתחלקת בערך כמו הטוקנים.';
+  $('ioOut').textContent=`${S.inPct}% קלט, ${100-S.inPct}% פלט`;
+  $('blend').innerHTML=`תעריף משוקלל ${S.regional?'במחירים אזוריים':'במחירים גלובליים'}, למיליון טוקנים:<span class="ltr fx">`+act.map(m=>`${S.mix[m.id]}% × ${fRate(blend(m))}`).join(' + ')+` <b>= ${fRate(P)}</b></span>`;
+  document.querySelectorAll('#presets button').forEach(b=>{const pm=PRESETS[b.dataset.p].m,k=Object.keys(pm);b.setAttribute('aria-pressed',k.length===act.length&&k.every(x=>S.mix[x]===pm[x]))});
+  const res=PLANS.map(p=>Object.assign({p},calc(p.id)));
+  const max=Math.max(...res.map(r=>r.C),1e-9);
+  for(const {p,T,C,rows} of res){
+    const pl=S.plans[p.id],bm=pl.mode==='budget',[tn,tu]=tokParts(T);
+    $('plan-'+p.id).dataset.mode=pl.mode;
+    $(p.id+'-mb').setAttribute('aria-pressed',bm);
+    $(p.id+'-mt').setAttribute('aria-pressed',!bm);
+    $(p.id+'-hero').innerHTML=bm?`<bdi>${tn}</bdi>${tu?`<span class="u">${tu}</span>`:''}`:`<bdi>${fUsd(C)}</bdi>`;
+    $(p.id+'-sub').textContent=bm?`טוקנים בחודש תמורת ${fUsd(C)}`:`בחודש, עבור ${fTok(T)} טוקנים`;
+    const d=C-p.budget,dl=$(p.id+'-delta');
+    dl.textContent=Math.abs(d)<.005?`תואם לתקציב התוכנית ($${p.budget})`:`${fUsd(Math.abs(d))} ${d>0?'מעל ':'מתחת ל'}תקציב התוכנית ($${p.budget})`;
+    dl.dataset.over=d>=.005;
+    $(p.id+'-bar').style.width=(C/max*100)+'%';
+    $(p.id+'-bar').innerHTML=seg(rows.map(r=>({m:r.m,v:C>0?r.c/C:0,tip:`${p.name}, ${r.m.name}: ${fUsd(r.c)}`})),false);
+    $(p.id+'-rows').innerHTML=rows.filter(r=>S.mix[r.m.id]>0).map(r=>`<tr><td style="--c:${r.m.c}"><span class="dot"></span>${nm(r.m)}</td><td class="n">${fTok(r.t)}<small>${fTok(r.tin)} קלט</small><small>${fTok(r.tout)} פלט</small></td><td class="n">${fUsd(r.c)}</td></tr>`).join('')+`<tr class="tot"><td>סה״כ</td><td class="n">${fTok(T)}</td><td class="n">${fUsd(C)}</td></tr>`;
+    $(p.id+'-sum').textContent=bm?`${fUsd(C)} חלקי ${fRate(P)} למיליון טוקנים = ${fTok(T)} טוקנים`:`${fTok(T)} טוקנים כפול ${fRate(P)} למיליון = ${fUsd(C)}`;
+  }
+  $('dock').innerHTML=res.map(r=>`<div><span>${r.p.name}</span><b>${fTok(r.T)} טוקנים</b><em>${fUsd(r.C)} לחודש</em></div>`).join('');
+  $('ep-global').setAttribute('aria-pressed',!S.regional);
+  $('ep-regional').setAttribute('aria-pressed',!!S.regional);
+  const isAz=v=>Object.entries(AZ[v]).every(([id,r])=>+S.rates[id].in===r.in&&+S.rates[id].out===r.out);
+  $('az-cut').setAttribute('aria-pressed',isAz('cut'));
+  $('az-old').setAttribute('aria-pressed',isAz('old'));
+  fills();save();
+};
+const rebuild=()=>{buildRows();syncInputs()};
+
+const switchMode=(id,mode)=>{
+  const pl=S.plans[id];if(pl.mode===mode)return;
+  const {T,C}=calc(id);
+  if(mode==='tokens'){pl.unit=T>=1e9?1e9:T>=1e6?1e6:1e3;pl.tok=+(T/pl.unit).toFixed(3)}else pl.budget=+C.toFixed(2);
+  pl.mode=mode;syncInputs();
+};
+const copy=async()=>{
+  const lines=[`תמהיל מודלים (חלק מהטוקנים): ${active().map(m=>`${m.name} ${S.mix[m.id]}%`).join(', ')}`,`קלט/פלט ${S.inPct}%/${100-S.inPct}%, מחירי ${S.regional?'קצה אזורי':'קצה גלובלי'}, תעריף משוקלל ${fRate(mixRate())} למיליון טוקנים`];
+  for(const p of PLANS){const r=calc(p.id);lines.push(`${p.name}: ${fTok(r.T)} טוקנים תמורת ${fUsd(r.C)} לחודש (${r.rows.filter(x=>x.t>0).map(x=>`${x.m.name} ${fTok(x.t)} טוקנים, ${fUsd(x.c)}`).join('; ')})`)}
+  const st=$('copyState');
+  try{await navigator.clipboard.writeText(lines.join('\n'));st.textContent='הועתק'}catch(e){st.textContent='ההעתקה חסומה כאן'}
+  setTimeout(()=>{st.textContent=''},2500);
+};
+
+document.addEventListener('input',e=>{
+  const t=e.target,id=t.id;
+  if(id.startsWith('sl-')){setShare(id.slice(3),t.value);syncInputs(t)}
+  else if(id.startsWith('nm-')){if(t.value==='')return;setShare(id.slice(3),t.value);syncInputs(t)}
+  else if(id==='addSel'){if(!t.value)return;addModel(t.value);rebuild()}
+  else if(id==='io')S.inPct=+t.value;
+  else if(/^(def|pro)-(budget|tok)$/.test(id)){const [p,k]=id.split('-');S.plans[p][k]=t.value===''?0:Math.max(0,+t.value)}
+  else if(/^(def|pro)-unit$/.test(id))S.plans[id.split('-')[0]].unit=+t.value;
+  else if(id.startsWith('rt-')){const [,m,k]=id.split('-');S.rates[m][k]=Math.max(0,+t.value||0)}
+  else return;
+  render();
+});
+document.addEventListener('change',e=>{if(e.target.matches('input[type=number]'))syncInputs()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.p!=null){S.mix={...PRESETS[b.dataset.p].m};rebuild()}
+  else if(b.dataset.rm){removeModel(b.dataset.rm);rebuild()}
+  else if(b.dataset.mode)switchMode(b.closest('.plan').dataset.id,b.dataset.mode);
+  else if(/^(def|pro)-reset$/.test(b.id)){const p=PLANS.find(x=>b.id===x.id+'-reset');Object.assign(S.plans[p.id],{mode:'budget',budget:p.budget});syncInputs()}
+  else if(b.id==='ep-global'||b.id==='ep-regional')S.regional=b.id==='ep-regional';
+  else if(b.id==='az-cut'||b.id==='az-old'){for(const [m,r] of Object.entries(AZ[b.id.slice(3)]))S.rates[m]={...r};syncInputs()}
+  else if(b.id==='resetRates'){S.rates=RATES();S.regional=false;syncInputs()}
+  else if(b.id==='resetAll'){S=fresh();rebuild()}
+  else if(b.id==='copy'){copy();return}
+  else return;
+  render();
+});
+const tip=$('tip');
+const showTip=e=>{
+  const t=e.target.closest&&e.target.closest('[data-tip]');
+  if(!t){tip.hidden=true;return}
+  tip.textContent=t.dataset.tip;tip.hidden=false;
+  tip.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8))+'px';
+  tip.style.top=(e.clientY+18)+'px';
+};
+document.addEventListener('pointermove',showTip);
+document.addEventListener('pointerdown',showTip);
+addEventListener('scroll',()=>{tip.hidden=true},{passive:true});
+/* totals bar: shown once both plan cards have scrolled out of view */
+if('IntersectionObserver' in window){
+  const seen=new Set();
+  const plansObs=new IntersectionObserver(es=>{for(const en of es)en.isIntersecting?seen.add(en.target):seen.delete(en.target);$('dock').hidden=seen.size>0},{threshold:0});
+  plansObs.observe($('plan-def'));plansObs.observe($('plan-pro'));
+}
+
+rebuild();render();
+}
+</script>
+</body>
+</html>
