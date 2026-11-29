@@ -36,6 +36,13 @@ button:disabled{cursor:default;opacity:.35}
 .strip{background:var(--org);color:var(--on-org);padding-block:26px}
 .head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
 .head p{max-width:68ch}
+.about{margin-top:10px;max-width:68ch}
+.about summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:4px}
+.about summary::-webkit-details-marker{display:none}
+.about summary::before{content:"";width:0;height:0;border-block:6px solid transparent;border-inline-start:8px solid currentColor;transition:transform .2s ease}
+.about[open] summary::before{transform:rotate(-90deg)}
+.about p{margin-top:4px;padding:12px 16px;background:rgba(255,255,255,.35);border-radius:8px}
+@media(prefers-reduced-motion:reduce){.about summary::before{transition:none}}
 .acts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .acts span{font-size:14px;font-weight:600}
 .ghost{min-height:44px;padding:0 16px;border:1.5px solid var(--on-org);border-radius:8px;background:transparent;color:var(--on-org)}
@@ -152,6 +159,10 @@ tr.tot td{font-weight:700;border-bottom:0;border-top:1px solid var(--ink)}
     <div>
       <h1>עלויות טוקנים חודשיות</h1>
       <p>כמה טוקנים מקבלות התוכניות "רגיל" ($10) ו-Pro ‏($25) על פני 17 מודלים ב-Anthropic (Bedrock), ‏Azure OpenAI ו-Google AI. בחרו את המודלים שבשימוש ואת החלק של כל אחד, קבעו תקציב או מספר טוקנים, וכל הנתונים מתעדכנים.</p>
+      <details class="about">
+        <summary>מהו הכלי ואיך משתמשים בו</summary>
+        <p>המחשבון מעריך כמה עולה בחודש שימוש בבינה מלאכותית לשני סוגי משתמשים: "רגיל", עם תקציב של $10, ו-Pro, עם תקציב של $25. החישוב מתבסס על מחירי המחירון של 17 מודלים ב-Anthropic (Bedrock), ב-Azure OpenAI וב-Google AI. בכל תוכנית בוחרים "לפי תקציב", כדי לראות כמה טוקנים התקציב קונה, או "לפי טוקנים", כדי לראות כמה עולה כמות טוקנים מסוימת. בחלק "תמהיל מודלים" בוחרים אילו מודלים נמצאים בשימוש: מוסיפים מודל דרך "+ הוספת מודל", מסירים מודל עם ×, או בוחרים אחד מהתמהילים המוכנים. לאחר מכן קובעים במחוונים איזה חלק מהטוקנים הולך לכל מודל, ומגדירים מה היחס בין קלט לפלט. כל שינוי מעדכן מיד את הפירוט לפי מודל ואת הסכומים של שתי התוכניות. במחירון שבתחתית הדף אפשר לערוך מחירים, להוסיף 10% לנקודות קצה אזוריות, ולבחור אם מחירי GPT 5.6 ב-Azure הם לפני ההוזלה או אחריה.</p>
+      </details>
     </div>
     <div class="acts"><span id="copyState" aria-live="polite"></span><button type="button" class="ghost" id="copy">העתקת סיכום</button><button type="button" class="ghost" id="resetAll">איפוס הכול</button></div>
   </div>
